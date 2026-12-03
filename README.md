@@ -13,6 +13,7 @@ Robik-inspired desktop widget suite for Omarchy (Hyprland + Quickshell) — rend
 *   **Live Audio Visualizer:** Bottom 60-band log-spaced FFT real-time audio visualizer streaming from PipeWire/PulseAudio sink monitors (`parec` + `numpy`).
 *   **Theme Integration:** Fully follows your active theme's `Color.accent` live.
 *   **Desktop Gestures:** Double-click background (left for theme background switcher, right for theme switcher).
+*   **Settings Panel:** Click the gear in the bar (or press **Ctrl + double-click** on the desktop) to show or hide widgets and choose the clock, script and UI fonts.
 
 ## Install
 
@@ -25,6 +26,106 @@ quickshell ipc -p /usr/share/omarchy/shell call shell rescanPlugins
 omarchy plugin add https://github.com/Compourri/omarkmeter.git --enable --yes
 ```
 
+## Settings
+
+The settings panel is part of the plugin and runs in the existing Omarchy
+shell process — there is no second Quickshell instance and nothing to start
+separately.
+
+Open it with any of:
+
+*   **Click the Omark Meter gear in the bar.** It opens and closes the panel.
+*   **Ctrl + double-click** the desktop background.
+*   `omarchy-shell george.omarkmeter settings` — open (does not toggle).
+*   `omarchy-shell george.omarkmeter toggle` — open or close.
+*   `omarchy-shell shell toggle george.omarkmeter '{}'` — the generic shell route.
+
+The existing plain double-click gestures are unchanged.
+
+If the gear is not on your bar yet, add it with:
+
+```bash
+omarchy bar put george.omarkmeter
+```
+
+It can be moved or removed like any other bar widget through Omarchy's bar
+configuration; the settings panel remains available through the other routes.
+
+A keybind is optional, for example in your Hyprland config:
+
+```ini
+bind = SUPER, O, exec, omarchy-shell george.omarkmeter settings
+```
+
+### Widgets
+
+Each widget has its own switch:
+
+| Setting | Widget |
+|---|---|
+| Weather | Weather conditions and temperature |
+| Media | Now-playing artist and title |
+| System monitor | CPU, RAM, network and disk usage |
+| Audio visualizer | Bottom frequency bars |
+
+The clock is always shown. Disabling a widget unloads it, which removes its
+screen space, its timers and its Python helper process right away. The audio
+visualizer also stops its `parec` capture. Re-enabling starts a fresh widget;
+nothing else is affected.
+
+### Typography
+
+Three font pickers are filled from the fonts installed on the system, plus the
+two bundled Omarkmeter families:
+
+*   **Main clock** — the large `HH:mm` display (default **Montserrat**).
+*   **Script overlay** — the weekday script (default **Freehand**).
+*   **General UI** — weather, media and system monitor text (default **Montserrat**).
+
+Each picker has a live preview. Changes are written immediately and reach every
+monitor without a reload. If a configured font is later uninstalled, the widget
+falls back to the matching Omarkmeter font and the panel says so.
+
+The bundled fonts stay available as choices:
+`assets/Montserrat-SemiBold.otf` and `assets/Freehand-Regular.ttf`.
+
+### Where settings live
+
+`~/.config/omarkmeter/settings.json`
+
+```json
+{
+  "version": 1,
+  "widgets": {
+    "weather": true,
+    "media": true,
+    "metrics": true,
+    "visualizer": true
+  },
+  "fonts": {
+    "clock": "Montserrat",
+    "script": "Freehand",
+    "ui": "Montserrat"
+  }
+}
+```
+
+The file is written with atomic saves. Missing values, malformed JSON and
+removed fonts fall back to these defaults rather than breaking the desktop.
+Unknown keys are preserved when Omarkmeter saves, so a hand edit or a future
+setting is not discarded.
+
+### Restore defaults
+
+Use **Reset to defaults** at the bottom of the panel, or delete the file:
+
+```bash
+rm ~/.config/omarkmeter/settings.json
+```
+
+The running widgets fall back to the defaults immediately. If the file is
+recreated later by a settings change, it starts from those defaults again.
+
 ## Layout Knobs
 
 *   `RobikClock.qml`: `heroSize`, `scriptSize`, `heroOpacity`, `heroColor`, `dividerWidth`
@@ -32,7 +133,10 @@ omarchy plugin add https://github.com/Compourri/omarkmeter.git --enable --yes
 
 ## Plugin Spec
 
-*   `id: george.omarkmeter` — `name: Omark Meter` — `kinds: [service]` — `entryPoints.service: Clock.qml`
+*   `id: george.omarkmeter` — `name: Omark Meter`
+*   `kinds: [service, panel]`
+*   `entryPoints.service: Clock.qml` — background clock and desktop IPC
+*   `entryPoints.panel: SettingsPanel.qml` — on-demand settings panel
 *   Fonts: `assets/Freehand-Regular.ttf` (OFL), `assets/Montserrat-SemiBold.otf` (OFL)
 
 ## License

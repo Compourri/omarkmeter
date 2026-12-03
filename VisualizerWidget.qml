@@ -5,6 +5,8 @@ import qs.Commons
 Item {
   id: root
   property color accent: Color.accent
+  // See WeatherWidget.qml: the Loader normally destroys this widget entirely.
+  property bool widgetEnabled: true
 
   implicitWidth: 800
   implicitHeight: 80
@@ -14,7 +16,7 @@ Item {
 
   Process {
     id: audioProc
-    running: true
+    running: root.widgetEnabled
     command: ["python3", Qt.resolvedUrl("get-audio.py").toString().replace("file://", "")]
     stdout: SplitParser {
       onRead: function(line) {
@@ -35,7 +37,7 @@ Item {
 
   Timer {
     interval: 2000
-    running: true
+    running: root.widgetEnabled
     repeat: true
     onTriggered: { if (!audioProc.running) audioProc.running = true }
   }

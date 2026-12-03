@@ -5,13 +5,18 @@ import qs.Commons
 Item {
   id: root
   property color accent: Color.accent
+  property string fontFamily: "Montserrat"
+  // Clock.qml unloads this widget when disabled. Kept as a second gate so the
+  // helper and timers also stay quiet if the widget is instantiated another
+  // way (preview, manual test).
+  property bool widgetEnabled: true
   property string condition: ""
   property string temperature: ""
   property string icon: ""
 
   Process {
     id: weatherProc
-    running: true
+    running: root.widgetEnabled
     command: ["python3", Qt.resolvedUrl("get-weather.py").toString().replace("file://", "")]
     stdout: SplitParser {
       onRead: function(line) {
@@ -37,7 +42,7 @@ Item {
 
   Timer {
     interval: 600000
-    running: true
+    running: root.widgetEnabled
     repeat: true
     onTriggered: { if (!weatherProc.running) weatherProc.running = true }
   }
@@ -46,7 +51,7 @@ Item {
   // stuck process running if that ever fails.
   Timer {
     interval: 15000
-    running: true
+    running: root.widgetEnabled
     repeat: true
     onTriggered: {
       if (weatherProc.running) {
@@ -80,7 +85,7 @@ Item {
       Text {
         text: root.condition
         textFormat: Text.PlainText
-        font.family: "Montserrat"
+        font.family: root.fontFamily
         font.pixelSize: 10
         font.weight: Font.DemiBold
         font.letterSpacing: 1
@@ -90,7 +95,7 @@ Item {
       Text {
         text: root.temperature
         textFormat: Text.PlainText
-        font.family: "Montserrat"
+        font.family: root.fontFamily
         font.pixelSize: 12
         font.weight: Font.Bold
         color: "white"

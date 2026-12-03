@@ -5,6 +5,9 @@ import qs.Commons
 Item {
   id: root
   property color accent: Color.accent
+  property string fontFamily: "Montserrat"
+  // See WeatherWidget.qml: the Loader normally destroys this widget entirely.
+  property bool widgetEnabled: true
 
   property var disks: []
   property string ram: "RAM: --"
@@ -16,7 +19,7 @@ Item {
 
   Process {
     id: statsProc
-    running: true
+    running: root.widgetEnabled
     command: ["python3", Qt.resolvedUrl("get-metrics.py").toString().replace("file://", "")]
     stdout: SplitParser {
       onRead: function(line) {
@@ -40,7 +43,7 @@ Item {
 
   Timer {
     interval: 2000
-    running: true
+    running: root.widgetEnabled
     repeat: true
     onTriggered: { if (!statsProc.running) statsProc.running = true }
   }
@@ -62,7 +65,7 @@ Item {
         spacing: 4
         Text {
           text: root.cpu
-          font.family: "Montserrat"
+          font.family: root.fontFamily
           font.pixelSize: 11
           font.weight: Font.DemiBold
           color: Qt.rgba(1, 1, 1, 0.8)
@@ -86,7 +89,7 @@ Item {
         spacing: 4
         Text {
           text: root.ram
-          font.family: "Montserrat"
+          font.family: root.fontFamily
           font.pixelSize: 11
           font.weight: Font.DemiBold
           color: Qt.rgba(1, 1, 1, 0.8)
@@ -116,7 +119,7 @@ Item {
         spacing: 4
         Text {
           text: root.netDown
-          font.family: "Montserrat"
+          font.family: root.fontFamily
           font.pixelSize: 11
           font.weight: Font.DemiBold
           color: Qt.rgba(1, 1, 1, 0.8)
@@ -140,7 +143,7 @@ Item {
         spacing: 4
         Text {
           text: root.netUp
-          font.family: "Montserrat"
+          font.family: root.fontFamily
           font.pixelSize: 11
           font.weight: Font.DemiBold
           color: Qt.rgba(1, 1, 1, 0.8)
@@ -175,7 +178,7 @@ Item {
           property int diskIdx: rowIndex * 2
           Text {
             text: parent.diskIdx < root.disks.length ? "DISK: " + root.disks[parent.diskIdx].name + "  " + root.disks[parent.diskIdx].used + " / " + root.disks[parent.diskIdx].size : ""
-            font.family: "Montserrat"
+            font.family: root.fontFamily
             font.pixelSize: 11
             font.weight: Font.DemiBold
             color: Qt.rgba(1, 1, 1, 0.8)
@@ -203,7 +206,7 @@ Item {
           property int diskIdx: rowIndex * 2 + 1
           Text {
             text: parent.diskIdx < root.disks.length ? "DISK: " + root.disks[parent.diskIdx].name + "  " + root.disks[parent.diskIdx].used + " / " + root.disks[parent.diskIdx].size : ""
-            font.family: "Montserrat"
+            font.family: root.fontFamily
             font.pixelSize: 11
             font.weight: Font.DemiBold
             color: Qt.rgba(1, 1, 1, 0.8)

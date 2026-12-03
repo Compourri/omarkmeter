@@ -19,9 +19,21 @@ Item {
   property color heroColor: Qt.rgba(1, 1, 1, 0.72)
   property color dateColor: "white"
 
-  // Fonts — Freehand (OFL, Danh Hong) for weekday script, Montserrat SemiBold for hero clock (middle ground + touch heavier)
+  // Fonts — Freehand (OFL, Danh Hong) for weekday script, Montserrat SemiBold
+  // for the hero clock. Clock.qml passes the user's choices down; the built-in
+  // loaders keep the file self-contained for qmllint/preview.
   FontLoader { id: scriptFont; source: Qt.resolvedUrl("assets/Freehand-Regular.ttf") }
   FontLoader { id: clockFont; source: Qt.resolvedUrl("assets/Montserrat-SemiBold.otf") }
+
+  property string clockFontFamily: ""
+  property string scriptFontFamily: ""
+
+  readonly property string activeClockFamily: root.clockFontFamily !== ""
+    ? root.clockFontFamily
+    : (clockFont.status === FontLoader.Ready ? clockFont.name : "Montserrat")
+  readonly property string activeScriptFamily: root.scriptFontFamily !== ""
+    ? root.scriptFontFamily
+    : (scriptFont.status === FontLoader.Ready ? scriptFont.name : "cursive")
 
   // Helpers (24h colon as requested: 16:23 — HH is 24h, hh is 12h)
   readonly property string timeText: Qt.formatDateTime(root.date, "HH:mm")
@@ -53,7 +65,7 @@ Item {
         text: root.timeText
         color: root.heroColor
         opacity: root.heroOpacity
-        font.family: clockFont.status === FontLoader.Ready ? clockFont.name : "Montserrat"
+        font.family: root.activeClockFamily
         font.pixelSize: root.heroSize
         font.weight: Font.DemiBold
         font.letterSpacing: -4 * (root.heroSize / 132)
@@ -70,7 +82,7 @@ Item {
         anchors.horizontalCenterOffset: 6
         text: root.weekdayText
         color: root.accent
-        font.family: scriptFont.status === FontLoader.Ready ? scriptFont.name : "cursive"
+        font.family: root.activeScriptFamily
         font.pixelSize: root.scriptSize
         font.letterSpacing: 0.5
         // subtle shadow so script reads over hero digits irrespective of wallpaper brightness
@@ -110,7 +122,7 @@ Item {
       text: root.dateText
       color: root.dateColor
       opacity: 0.96
-      font.family: clockFont.status === FontLoader.Ready ? clockFont.name : "Montserrat"
+      font.family: root.activeClockFamily
       font.pixelSize: root.dateSize
       font.weight: Font.DemiBold
       font.letterSpacing: 1.1

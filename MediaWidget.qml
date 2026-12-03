@@ -5,12 +5,15 @@ import qs.Commons
 Item {
   id: root
   property color accent: Color.accent
+  property string fontFamily: "Montserrat"
+  // See WeatherWidget.qml: the Loader normally destroys this widget entirely.
+  property bool widgetEnabled: true
   property string artist: ""
   property string title: ""
 
   Process {
     id: mprisProc
-    running: true
+    running: root.widgetEnabled
     command: ["python3", Qt.resolvedUrl("get-media.py").toString().replace("file://", "")]
     stdout: SplitParser {
       onRead: function(line) {
@@ -27,7 +30,7 @@ Item {
 
   Timer {
     interval: 2000
-    running: true
+    running: root.widgetEnabled
     repeat: true
     onTriggered: { if (!mprisProc.running) mprisProc.running = true }
   }
@@ -48,7 +51,7 @@ Item {
 
       Text {
         text: root.artist
-        font.family: "Montserrat"
+        font.family: root.fontFamily
         font.pixelSize: 10
         font.weight: Font.DemiBold
         font.letterSpacing: 1
@@ -61,7 +64,7 @@ Item {
 
       Text {
         text: root.title
-        font.family: "Montserrat"
+        font.family: root.fontFamily
         font.pixelSize: 11
         font.weight: Font.Bold
         color: "white"
