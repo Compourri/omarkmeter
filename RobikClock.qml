@@ -2,7 +2,7 @@ import QtQuick
 
 // Pure visual — no Wayland, no timers. Clock.qml owns time and passes `date` in.
 // No qs.Commons import here — stays standalone for qmllint/preview outside Omarchy.
-// Clock.qml (Omarchy) passes accent: Color.accent in.
+// Clock.qml (Omarchy) passes accent: Commons.Color.accent in.
 Item {
   id: root
 

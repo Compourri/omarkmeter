@@ -8,12 +8,19 @@ BarWidget {
   moduleName: "george.omarkmeter"
 
   function togglePanel() {
+    // Same-process summon first, the way the built-in widgets do it. The
+    // scoped shell facade can toggle this plugin's own panel, so no child
+    // process is needed in the common case.
+    if (root.bar && root.bar.shell && typeof root.bar.shell.toggle === "function"
+        && root.bar.shell.toggle(root.moduleName, "{}")) return
     if (!root.bar || typeof root.bar.run !== "function") return
-    root.bar.run("omarchy-shell shell toggle george.omarkmeter '{}'")
+    root.bar.run("omarchy-shell shell toggle " + root.moduleName + " '{}'")
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // WidgetButton already flips its own metrics for a vertical bar; mirror the
+  // slot here so the cog keeps a square hit area on left/right bars too.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? root.barSize : button.implicitHeight
 
   WidgetButton {
     id: button

@@ -3,6 +3,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Service entry point for george.omarkmeter
 // Renders a Robik-inspired clock and its optional widgets on WlrLayer.Background
@@ -127,7 +128,7 @@ Item {
           anchors.verticalCenterOffset: root.offsetY
           date: root.now
           // theme-following accent per user choice
-          accent: Color.accent
+          accent: Commons.Color.accent
           clockFontFamily: settings.effectiveClockFont
           scriptFontFamily: settings.effectiveScriptFont
         }

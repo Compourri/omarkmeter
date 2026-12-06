@@ -1,10 +1,11 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
   property string fontFamily: "Montserrat"
   // Clock.qml unloads this widget when disabled. Kept as a second gate so the
   // helper and timers also stay quiet if the widget is instantiated another

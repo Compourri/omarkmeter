@@ -1,10 +1,11 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
   property string fontFamily: "Montserrat"
   // See WeatherWidget.qml: the Loader normally destroys this widget entirely.
   property bool widgetEnabled: true

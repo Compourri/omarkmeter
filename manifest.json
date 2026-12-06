@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "george.omarkmeter",
   "name": "Omark Meter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "george",
   "description": "Robik-inspired Rainmeter clock on the desktop background with weather, media, system metrics and audio visualizer. A bar cog or `omarchy-shell george.omarkmeter settings` opens the settings panel.",
   "license": "MIT",

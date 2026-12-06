@@ -134,10 +134,33 @@ recreated later by a settings change, it starts from those defaults again.
 ## Plugin Spec
 
 *   `id: george.omarkmeter` — `name: Omark Meter`
-*   `kinds: [service, panel]`
+*   `kinds: [service, bar-widget, panel]`
 *   `entryPoints.service: Clock.qml` — background clock and desktop IPC
+*   `entryPoints.barWidget: BarWidget.qml` — the bar cog that opens settings
 *   `entryPoints.panel: SettingsPanel.qml` — on-demand settings panel
 *   Fonts: `assets/Freehand-Regular.ttf` (OFL), `assets/Montserrat-SemiBold.otf` (OFL)
+
+## Dependencies
+
+*   Omarchy 4.5 / 4.6+ with its `omarchy-shell` (Quickshell) process.
+*   `python3` for the weather, media, metrics and audio helpers.
+*   `numpy` for the audio visualizer FFT.
+*   `dbus-python` for the MPRIS media ticker.
+*   `pactl` and `parec` (PipeWire/PulseAudio) for the visualizer.
+*   `notify-send` (optional) for helper failure notices.
+
+Missing helpers or packages only disable the widget that needs them; the clock
+and the rest keep running.
+
+## Remove
+
+```bash
+omarchy plugin remove george.omarkmeter
+rm -f ~/.config/omarkmeter/settings.json
+```
+
+Removing the plugin unloads its service and widgets. The settings file is
+outside the plugin directory, so delete it separately if you want a clean slate.
 
 ## License
 
