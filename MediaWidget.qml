@@ -61,6 +61,7 @@ Item {
         horizontalAlignment: Text.AlignRight
         elide: Text.ElideRight
         visible: root.artist !== ""
+        textFormat: Text.PlainText
       }
 
       Text {
@@ -72,6 +73,7 @@ Item {
         width: parent.width
         horizontalAlignment: Text.AlignRight
         elide: Text.ElideRight
+        textFormat: Text.PlainText
       }
     }
 
