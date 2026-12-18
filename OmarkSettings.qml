@@ -28,7 +28,7 @@ Item {
   readonly property string configPath: root.configDir + "/settings.json"
 
   // ------------------------------------------------------------------ state
-  readonly property bool defaultWeatherEnabled: true
+  readonly property bool defaultWeatherEnabled: false
   readonly property bool defaultMediaEnabled: true
   readonly property bool defaultMetricsEnabled: true
   readonly property bool defaultVisualizerEnabled: true

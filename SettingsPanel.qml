@@ -133,8 +133,8 @@ Item {
 
           Toggle {
             width: parent.width
-            label: "Weather"
-            description: "Local conditions and temperature."
+            label: "Weather (wttr.in)"
+            description: "Fetches local conditions and temperature from wttr.in using your saved Omarchy location."
             checked: settings.weatherEnabled
             foreground: root.foreground
             accent: root.accent
